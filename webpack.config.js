@@ -3,17 +3,15 @@ const { ModuleFederationPlugin } = require("webpack").container;
 const deps = require("./package.json").dependencies;
 const path = require("path");
 
-const remoteProfileUrl = process.env.REMOTE_PROFILE_URL || "http://localhost:3001";
-
 module.exports = {
   entry: "./src/index.ts",
-  mode: process.env.NODE_ENV || "development",
+  mode: "development",
   devServer: {
     port: 3000,
     historyApiFallback: true,
   },
   output: {
-    publicPath: "auto", // <-- important for dynamic assets
+    publicPath: "http://localhost:3000/",
     clean: true,
   },
   resolve: {
@@ -36,7 +34,7 @@ module.exports = {
     new ModuleFederationPlugin({
       name: "container",
       remotes: {
-        profile: `profile@${remoteProfileUrl}/remoteEntry.js`,
+        profile: "profile@http://localhost:3001/remoteEntry.js",
       },
       shared: {
         react: { singleton: true, requiredVersion: deps.react },
