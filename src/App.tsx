@@ -3,7 +3,6 @@ import { Header } from "./components/header";
 
 const Profile = React.lazy(() => import("profile/Profile"));
 
-
 export const App: React.FC = () => {
   return (
     <div className="font-sans bg-gray-50 min-h-screen p-10">
